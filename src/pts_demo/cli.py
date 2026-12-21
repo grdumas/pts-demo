@@ -2,15 +2,20 @@ import argparse
 import sys
 
 
-def greet(name):
-    return "Hello, %s!" % name
+def greet(name, greeting="Hello"):
+    return "%s, %s!" % (greeting, name)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="pts_demo", description="Print a greeting.")
     parser.add_argument("--name", default="World", help="who to greet")
+    parser.add_argument("--greeting", default="Hello", help="the greeting word (not empty)")
+    parser.add_argument("--repeat", type=int, default=1, help="print the greeting this many times")
     args = parser.parse_args(argv)
-    print(greet(args.name))
+    if not args.greeting.strip():
+        parser.error("--greeting must not be empty")
+    for _ in range(args.repeat):
+        print(greet(args.name, args.greeting))
     return 0
 
 
