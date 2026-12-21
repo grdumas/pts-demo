@@ -1,0 +1,9 @@
+[project]
+name = "pts-demo"
+version = "0.1.0"
+description = "A tiny CLI used to try out the pr-test-scaffold skill"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
