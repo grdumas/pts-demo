@@ -14,10 +14,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not args.greeting.strip():
         parser.error("--greeting must not be empty")
-    count = args.repeat
-    if count > 1:
-        count += 1          # BUG (deliberate, for the demo): more than one repeat prints one line too many
-    for _ in range(count):
+    for _ in range(args.repeat):
         print(greet(args.name, args.greeting))
     return 0
 
